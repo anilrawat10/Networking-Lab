@@ -1,0 +1,63 @@
+import java.io.*;
+import java.net.*;
+public class ChatClient{
+    public static void main(string[]){
+        String serverAdress="127.0.0.1";
+        int port=5000;
+        try{
+            // Connect to server 
+            Socket socket= new Socket(serverAddress, port);
+            System.out.println("Connected to server!");
+            //Input stream :Reaed messages from server
+            BufferedReader input= new BufferedReader(
+                new InputStreamReader(socket.getInputStream()));
+                // Output stream :send messages to server
+                PrintWriter output =new PrintWriter(socket.getOutputStream(),true);
+
+                //thread for read message
+                Thread readThread= new Thread(()->{
+                    try{
+                        String message;
+                        while((message=input.readLine())!=null){
+                            System.out.println("\n Server:")+message);
+                            if (message.equalsIgnoreCase("exit")){
+                                System.out.println("Server disconnected.");
+                                break;
+                            }}}catch (IOException e){
+                                System.out.println("Connection closed.");
+                            }});
+                            //Thread for writing messages
+                            Thread writeThread =new Thread(()->{
+                                try{
+                                    BufferedReader keyboard= new BufferedReader(new InputStreamReader(system.in));
+                                    string message;
+                                    while(true){
+                                        System.out.println("Client:");
+                                        message=keyboard.readLine();
+                                        if(message==null)
+                                            break;
+                                        output.println(message);
+                                        if(message.equalsIgnoreCase("Exit"))
+                                            break;
+                                    }}
+                                    catch(IOException e){
+                                        System.out.println("Error Sending message.");
+                                    }});
+                                    //start both threads
+                                    readThread.start();
+                                    writeThread.start();
+                                    //Wait for writing thread to finish
+                                    writeThread.join();
+                                    socket.close();
+                                }
+                                catch(Exception e)
+                                {
+                                    e.printStackTrace();
+                                }}}
+                        }
+                    }
+                }
+            )
+        }
+    }
+}
