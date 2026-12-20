@@ -14,3 +14,9 @@ public class DayTimeClient {
         }
     }
 }
+
+// Client Output:
+// Server response: Current date and time: 2024-06-15T14:30:45.123456
+// Note: The actual date and time will vary based on when the client connects to the server.
+//Server Output:    
+//Daytime Server listening on port 5000 client connected : /
