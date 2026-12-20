@@ -3,7 +3,7 @@ import java.net.*;
 public class BinaryFileServer {
     public static void main(String[] args) {
         int port = 5000; //Server port
-        String filepath = "C:\\Users\\anilr\\OneDrive\\Pictures\\Screenshots 1"; //Binary file to send
+        String filepath = "C:\\Users\\anilr\\OneDrive\\Pictures\\Screenshots 1.jpeg"; //Binary file to send
         try(ServerSocket serverSocket = new ServerSocket(port)){
             System.out.println("Server started. Waiting for clients...");
             while(true){
@@ -24,5 +24,5 @@ public class BinaryFileServer {
                 }}}catch(IOException e){
             System.err.println("Error starting server: " + e.getMessage());
                 }}}
-                
+
                         
